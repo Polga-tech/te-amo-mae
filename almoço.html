@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>🍕 Almoço Especial</title>
+
+    <style>
+    body{
+        margin:0;
+        min-height:100vh;
+
+        background:url("img/chef.png")
+        no-repeat center center;
+
+        background-size: contain;
+        background-color: pink;
+
+        display:flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+    .btn-continue{
+        margin-bottom: 30px;
+        padding: 12px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 20px;
+        background-color: hotpink;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 0 10px rgba(255, 20, 147, 0.6);
+        
+        animation: pulse 1.5s infinite;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-continue:hover{
+        background-color: deeppink;
+        transform: scale(1.08);
+        box-shadow: 0 0 20px rgba(255, 20, 147, 0.9);
+    }
+
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+            box-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+        }
+        50% {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 20, 147, 0.9);
+        }
+        100% {
+            transform: scale(1);
+            box-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+        }
+    }
+    </style>
+</head>
+
+<body>
+    <a href="fotos.html">
+        <button class="btn-continue">Continue</button>
+    </a>
+</body>
+</html>

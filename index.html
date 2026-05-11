@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site da Mamãe ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="login-box" id="loginBox">
+
+            <h1>❤️ Bem-vinda ❤️</h1>
+
+            <p class="dica">
+                Dica da senha:
+                <br>
+                <strong>"eu te amo um ..."</strong>
+            </p>
+
+            <input type="password" id="senha" placeholder="Digite a senha">
+
+            <button onclick="verificarSenha()">Entrar</button>
+
+            <p id="erro"></p>
+
+        </div>
+
+        <div class="conteudo" id="conteudo">
+
+            <h1>🎁 Escolha seu presente 🎁</h1>
+
+            <p class="mensagem">
+                Você merece o mundo inteiro ❤️
+            </p>
+
+            <div class="presentes">
+
+                <a href="50 reais.html">
+                    <button class="presente">50 reais 💸</button>
+                </a>
+
+                <a href="vale compras.html">
+                    <button class="presente">vale compra shopee 🛍️</button>
+                </a>
+
+                <a href="almoço.html">
+                    <button class="presente">🍕 Almoço Especial</button>
+                </a>
+
+                <a href="Filme.html">
+                    <button class="presente">🎬 Filme</button>
+                </a>
+
+                <a href="louça.html">
+                    <button class="presente">vale louça 1 semana 🍽️</button>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+<script>
+
+function mostrarPresentes() {
+
+    document.getElementById("loginBox").style.display = "none";
+
+    document.getElementById("conteudo").style.display = "block";
+
+}
+
+function verificarSenha() {
+
+    const senha = document
+        .getElementById("senha")
+        .value
+        .toLowerCase()
+        .trim();
+
+    const senhasValidas = [
+        "tantaograndao",
+        "tantão grandão",
+        "tantao grandao",
+        "tantao grandão",
+        "tantão grandao",
+        "tantãograndão"
+    ];
+
+    if (senhasValidas.includes(senha)) {
+
+       sessionStorage.setItem("logado", "true");
+
+        mostrarPresentes();
+
+    } else {
+
+        document.getElementById("erro").innerText =
+            "Senha incorreta 😢";
+
+    }
+
+}
+
+window.addEventListener("pageshow", function () {
+
+   if (sessionStorage.getItem("logado") === "true") {
+    mostrarPresentes();
+    }
+
+});
+
+</script>
+
+
+</body>
+</html>
